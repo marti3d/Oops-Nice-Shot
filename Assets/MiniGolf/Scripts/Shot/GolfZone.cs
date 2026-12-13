@@ -40,6 +40,16 @@ public class GolfZone : MonoBehaviour
         return Mathf.Abs(point.x) <= half.x && Mathf.Abs(point.y) <= half.y && Mathf.Abs(point.z) <= half.z;
     }
 
+    internal float HorizontalDistance(Vector3 worldPoint)
+    {
+        Vector3 point = ToBox(worldPoint);
+        Vector3 half = HalfSize;
+        Vector3 closest = new(Mathf.Clamp(point.x, -half.x, half.x), point.y, Mathf.Clamp(point.z, -half.z, half.z));
+        Vector3 delta = worldPoint - transform.TransformPoint(closest + Box.center);
+        delta.y = 0f;
+        return delta.magnitude;
+    }
+
     internal bool TryGetEntry(Vector3 from, Vector3 to, out float entry)
     {
         entry = 0f;
@@ -103,6 +113,20 @@ public class GolfZone : MonoBehaviour
         {
             Handles.SphereHandleCap(0, Center, Quaternion.identity, .1f, EventType.Repaint);
             Handles.Label(Center + Vector3.up * .2f, label);
+        }
+    }
+
+    internal void DrawMargin(float margin, Color color)
+    {
+        Vector3 scale = transform.lossyScale;
+        Vector3 half = HalfSize;
+        float x = half.x + margin / Mathf.Max(Mathf.Abs(scale.x), .0001f);
+        float z = half.z + margin / Mathf.Max(Mathf.Abs(scale.z), .0001f);
+        Vector3 c = Box.center;
+        using (new Handles.DrawingScope(color, transform.localToWorldMatrix))
+        {
+            Handles.DrawPolyLine(c + new Vector3(-x, 0f, -z), c + new Vector3(x, 0f, -z),
+                c + new Vector3(x, 0f, z), c + new Vector3(-x, 0f, z), c + new Vector3(-x, 0f, -z));
         }
     }
 

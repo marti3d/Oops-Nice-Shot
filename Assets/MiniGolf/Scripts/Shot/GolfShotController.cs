@@ -28,6 +28,9 @@ public sealed class GolfShotController : MonoBehaviour
     [SerializeField] private GolfAimZone[] areas = Array.Empty<GolfAimZone>();
     [Tooltip("While this zone is active, shots aim at the Hole Target.")]
     [SerializeField] private GolfZone holeZone;
+    [Tooltip("When the ball stops, a zone it reached during the shot still counts if the ball is within this " +
+             "horizontal distance of it. Further back, the zone the ball is in counts instead.")]
+    [SerializeField, Min(0f)] private float rollbackMargin = 1.5f;
 
     [Header("Hole Zone aim by horizontal distance")]
     [SerializeField, Min(0f)] private float nearDistance = 2f;
@@ -58,6 +61,8 @@ public sealed class GolfShotController : MonoBehaviour
     private float aimSpread;
     private GolfZone[] route;
     private int activeZone;
+    private int furthestZone;
+    private int shotStartZone;
     private bool openingShot = true;
     private bool springWasMoving;
     private bool snapTracking;
@@ -196,29 +201,34 @@ public sealed class GolfShotController : MonoBehaviour
             snapTracking = false;
         }
 
+        // Remember the furthest zone touched this shot, even while the ball rolls out of control.
         Vector3 position = BallCenter;
-        float latest = 0f;
-        for (int i = 0; i < route.Length; i++)
+        for (int i = furthestZone + 1; i < route.Length; i++)
         {
-            if (route[i] && route[i].TryGetEntry(trackedPosition, position, out float entry) && entry >= latest)
-            {
-                latest = entry;
-                activeZone = i;
-            }
+            if (route[i] && (route[i].Contains(position) || route[i].TryGetEntry(trackedPosition, position, out _)))
+                furthestZone = i;
         }
         trackedPosition = position;
 
-        if (route[activeZone] && route[activeZone].Contains(position))
-            return;
+        if (!IsShooting && springState?.IsMoving != true)
+            ResolveZone();
+    }
 
-        for (int i = route.Length - 1; i >= 0; i--)
+    // From the furthest zone reached back to the start, the first one the ball is in or within
+    // rollbackMargin of (horizontally) becomes active. If none, the zone the shot started from stays.
+    private void ResolveZone()
+    {
+        Vector3 position = BallCenter;
+        int resolved = shotStartZone;
+        for (int i = furthestZone; i >= 0; i--)
         {
-            if (route[i] && route[i].Contains(position))
+            if (route[i] && route[i].HorizontalDistance(position) <= rollbackMargin)
             {
-                activeZone = i;
-                return;
+                resolved = i;
+                break;
             }
         }
+        activeZone = furthestZone = shotStartZone = resolved;
     }
 
     private Vector3 DirectionToTarget(Vector3 from, out float distance)
@@ -379,7 +389,7 @@ public sealed class GolfShotController : MonoBehaviour
         if (body == ball)
         {
             contacts.Clear();
-            activeZone = 0;
+            activeZone = furthestZone = shotStartZone = 0;
             openingShot = true;
             snapTracking = true;
             Prepare();
@@ -396,6 +406,7 @@ public sealed class GolfShotController : MonoBehaviour
     private void Prepare()
     {
         SetShooting(false);
+        ResolveZone();
         if (HasWon)
             return;
 
@@ -435,6 +446,15 @@ public sealed class GolfShotController : MonoBehaviour
 
         if (holeZone)
             holeZone.DrawBounds(Color.magenta, "Hole Zone");
+
+        if (rollbackMargin > 0f)
+        {
+            foreach (GolfZone zone in BuildRoute())
+            {
+                if (zone)
+                    zone.DrawMargin(rollbackMargin, new Color(1f, 1f, 1f, .4f));
+            }
+        }
 
         if (!holeTarget)
             return;
@@ -562,6 +582,14 @@ public sealed class GolfShotController : MonoBehaviour
             string limits = InHoleZone ? $"{minimum:0.#}\u00b0" : $"{minimum:0.#} to {maximum:0.#}\u00b0";
             Handles.Label(origin + Quaternion.AngleAxis(maximum, Vector3.up) * forward * length,
                 playing ? $"Random limits: {limits}" : $"After opening shot: {limits}");
+        }
+
+        if (playing && IsShooting)
+        {
+            string reached = furthestZone == route.Length - 1 ? "Hole Zone"
+                : furthestZone == 0 ? "Start" : $"Area {furthestZone}";
+            Handles.color = Color.white;
+            Handles.Label(origin + Vector3.up * .6f, $"Furthest reached: {reached}");
         }
 
         if (!playing || IsShooting || HasWon)

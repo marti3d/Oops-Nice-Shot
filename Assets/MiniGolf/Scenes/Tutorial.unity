@@ -25332,6 +25332,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Water
       objectReference: {fileID: 0}
+    - target: {fileID: 8147946531192633152, guid: 71342b65b51a1e24cae3a5196638460c, type: 3}
+      propertyPath: m_Layer
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 8815939893381082618, guid: 71342b65b51a1e24cae3a5196638460c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.62
