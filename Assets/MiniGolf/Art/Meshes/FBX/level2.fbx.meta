@@ -1,44 +1,9 @@
 fileFormatVersion: 2
-guid: 6ba82fb4e1db88c4aa581e05cd92d8ba
+guid: a21ee975fe9def34c83128940f5a365e
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: bordes_1_1
-    second: {fileID: 2100000, guid: 163ce4aaa4d70f544891d5a60931dd1f, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: bordes_1_2
-    second: {fileID: 2100000, guid: f7b5ce296d460d54a9e8f1f3a5a30b22, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: herba_1_1
-    second: {fileID: 2100000, guid: fabf336ee719fc447b79983f59d48836, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: herba_1_2
-    second: {fileID: 2100000, guid: b0b2a337293caf540a88107bcf1c8f10, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: hoyo
-    second: {fileID: 2100000, guid: 2f2ec5194b1c5564a80deb6a7ff9257d, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: illa_bot_1
-    second: {fileID: 2100000, guid: 146768d5a96fc3c41bc60d4d07513e84, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: illa_top_1
-    second: {fileID: 2100000, guid: c06529171806f8d4bafb9bb5036aac2c, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -76,8 +41,8 @@ ModelImporter:
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
-    importCameras: 1
-    importLights: 1
+    importCameras: 0
+    importLights: 0
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
@@ -114,7 +79,7 @@ ModelImporter:
     blendShapeNormalImportMode: 1
     normalSmoothingSource: 0
   referencedClips: []
-  importAnimation: 1
+  importAnimation: 0
   humanDescription:
     serializedVersion: 3
     human: []
@@ -133,7 +98,7 @@ ModelImporter:
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
-  animationType: 2
+  animationType: 0
   humanoidOversampling: 1
   avatarSetup: 0
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1

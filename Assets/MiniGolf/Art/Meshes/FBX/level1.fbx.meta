@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: b3b387b412ea5804299366f88116971c
+guid: 6ba82fb4e1db88c4aa581e05cd92d8ba
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
@@ -7,103 +7,38 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: arbre_1
-    second: {fileID: 2100000, guid: d1529eabac53f954ea0617d8e1bfa261, type: 2}
+      name: bordes_1_1
+    second: {fileID: 2100000, guid: 163ce4aaa4d70f544891d5a60931dd1f, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: arbre_2
-    second: {fileID: 2100000, guid: f6aab6dbc08fbb049aeb27202b527ce2, type: 2}
+      name: bordes_1_2
+    second: {fileID: 2100000, guid: f7b5ce296d460d54a9e8f1f3a5a30b22, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: arbre_3
-    second: {fileID: 2100000, guid: dce4ab7b383f46640a4e432f35edd974, type: 2}
+      name: herba_1_1
+    second: {fileID: 2100000, guid: fabf336ee719fc447b79983f59d48836, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: arbre_4
-    second: {fileID: 2100000, guid: 9f0dd7be3ee659d4bbed69096864dd3e, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: arbustos
-    second: {fileID: 2100000, guid: 18c00903ec8a41141a0c0d3f875a70d8, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: bandera
-    second: {fileID: 2100000, guid: 9d0c8297732ef2940a0e578b24202faf, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: bola
-    second: {fileID: 2100000, guid: 0d3a44db4cd8abf4d990a526d6e27af6, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: bolet
-    second: {fileID: 2100000, guid: 7095da0284aeae543b627c2e9923a818, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: bordes
-    second: {fileID: 2100000, guid: 6cf2e7bc185d3744ca5f3105bf33f6db, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: cesped
-    second: {fileID: 2100000, guid: 3f2bb56b02268d04b957a4b2a26ba10e, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: flor_1
-    second: {fileID: 2100000, guid: d492b5cae937db44eab193f30a05ad5a, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: flor_2
-    second: {fileID: 2100000, guid: 1e829a8118fb3c54981d9ced23db19da, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: flor_3
-    second: {fileID: 2100000, guid: 543d5a0bac2327c44bd52b67519dbb1a, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: herba_1
-    second: {fileID: 2100000, guid: a8be9bef52a56ca4d98ec36585aca7e3, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: herba_2
-    second: {fileID: 2100000, guid: 4522f31a2d6e7354fbc9be5bbe92d006, type: 2}
+      name: herba_1_2
+    second: {fileID: 2100000, guid: b0b2a337293caf540a88107bcf1c8f10, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: hoyo
-    second: {fileID: 2100000, guid: c98f9d85c3ff5e7408eaec48f1789367, type: 2}
+    second: {fileID: 2100000, guid: 2f2ec5194b1c5564a80deb6a7ff9257d, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: illa_bottom
-    second: {fileID: 2100000, guid: d4d40e3369b3b424fb9042df451480ff, type: 2}
+      name: illa_bot_1
+    second: {fileID: 2100000, guid: 146768d5a96fc3c41bc60d4d07513e84, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: illa_top
-    second: {fileID: 2100000, guid: 50b1578ab9dd60c4ea1e74c70c02bfdb, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: pedres
-    second: {fileID: 2100000, guid: 1e0c81f510f87544f9ccfc75dfcdbfcd, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: rampa
-    second: {fileID: 2100000, guid: cc9f5f5a61a2d7b41a4d6ad582474859, type: 2}
+      name: illa_top_1
+    second: {fileID: 2100000, guid: c06529171806f8d4bafb9bb5036aac2c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
