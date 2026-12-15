@@ -114,8 +114,20 @@ internal sealed class GolfShotPrediction : IDisposable
         }
     }
 
+    // Whether the last simulation ended with the ball in the hole (or, when a margin was given, close to it).
+    internal bool ReachedHole { get; private set; }
+
+    // Simulates the whole shot, not just the part the guide draws, and says whether it ends in the hole.
+    internal bool EndsInHole(Vector3 direction, GolfShotMotion motion, LayerMask allowedLayers, float radius,
+        GolfHoleCapture holeCapture, float nearMissMargin)
+    {
+        Simulate(direction, motion, allowedLayers, radius, float.PositiveInfinity, holeCapture,
+            Mathf.Max(0f, nearMissMargin));
+        return ReachedHole;
+    }
+
     internal IReadOnlyList<Vector3> Simulate(Vector3 direction, GolfShotMotion motion, LayerMask allowedLayers,
-        float radius, float maxLength, GolfHoleCapture holeCapture = null)
+        float radius, float maxLength, GolfHoleCapture holeCapture = null, float nearMissMargin = -1f)
     {
         springSettings = spring ? spring.SettingsHash : 0;
         fanSettings = fan ? fan.SettingsHash : 0;
@@ -140,6 +152,10 @@ internal sealed class GolfShotPrediction : IDisposable
         contacts.Clear();
         motion.Launch(ball, direction);
 
+        // A margin of 0 or more turns on the hole check: stop as soon as the ball drops in or passes that close.
+        bool checkHole = holeCapture != null && nearMissMargin >= 0f;
+        ReachedHole = false;
+
         points.Clear();
         Vector3 previous = ball.position;
         points.Add(previous);
@@ -153,6 +169,12 @@ internal sealed class GolfShotPrediction : IDisposable
             if (motion.Advance(ball, contacts.SupportNormal, radius, step, ref slowTime, holeCapture, ref captureState)
                 && springState?.IsMoving != true)
                 break;
+            if (captureState.started)
+            {
+                ReachedHole = true;
+                if (checkHole)
+                    break;
+            }
             contacts.Clear();
             if (ball.IsSleeping())
                 ball.WakeUp();
@@ -160,8 +182,14 @@ internal sealed class GolfShotPrediction : IDisposable
                 Physics.SyncTransforms();
             if (fan)
                 fan.Apply(ball, airflow);
+            Vector3 stepStart = ball.position;
             physicsScene.Simulate(step);
             Vector3 current = ball.position;
+            if (checkHole && holeCapture.PassesNear(stepStart, current, radius, nearMissMargin))
+            {
+                ReachedHole = true;
+                break;
+            }
             float segment = Vector3.Distance(previous, current);
             if (segment > 0f)
             {

@@ -41,6 +41,20 @@ public sealed class GolfShotController : MonoBehaviour
     [SerializeField, Range(0f, 90f)] private float farAngle = 20f;
     [SerializeField, Min(0f)] private float wallRecoveryDistance = .7f;
 
+    [Header("Hole avoidance")]
+    [Tooltip("When the ball stops, simulate the next shot and pick another aim if the ball would end in the hole " +
+             "on its own. In the Hole Zone, a ball that can't reach the hole aims anywhere inside the spread.")]
+    [SerializeField] private bool avoidHole = true;
+    [Tooltip("Passing this close to the cup's opening (beyond its capture radius) also counts as going in, " +
+             "to cover small differences between the prediction and the real shot.")]
+    [SerializeField, Min(0f)] private float nearMissMargin = .05f;
+    [Tooltip("Random aims tried inside the zone's limits before turning further away from the hole.")]
+    [SerializeField, Range(2, 16)] private int randomAttempts = 6;
+    [Tooltip("Degrees added at each try when every aim inside the limits goes in.")]
+    [SerializeField, Range(1f, 45f)] private float escapeStep = 5f;
+    [Tooltip("Largest angle tried when turning away from the hole. If nothing misses, the first pick is kept.")]
+    [SerializeField, Range(0f, 180f)] private float escapeLimit = 90f;
+
     [Header("Shot physics")]
     [SerializeField] private GolfShotMotion motion = new();
     [Header("Hole capture")]
@@ -60,7 +74,8 @@ public sealed class GolfShotController : MonoBehaviour
     private float slowTime;
     private GolfHoleCapture.State captureState;
     private float aimSide;
-    private float aimSpread;
+    private float aimAngle;
+    private bool aimPending;
     private GolfZone[] route;
     private int activeZone;
     private int furthestZone;
@@ -172,6 +187,8 @@ public sealed class GolfShotController : MonoBehaviour
             ShootRejected?.Invoke();
             return;
         }
+        if (aimPending)
+            ChooseAim();
 
         gizmo.SetShotInputBlocked(true);
         trajectoryGuide.Hide();
@@ -254,17 +271,18 @@ public sealed class GolfShotController : MonoBehaviour
         minimum = maximum = Mathf.Lerp(nearAngle, farAngle, Mathf.InverseLerp(nearDistance, farDistance, distance));
     }
 
-    private Vector3 IntendedDirection()
+    private Vector3 IntendedDirection() => DirectionFromAngle(aimAngle);
+
+    private Vector3 DirectionFromAngle(float angle)
     {
-        Vector3 forward = DirectionToTarget(ball.position, out float distance);
-        AngleLimits(distance, out float minimum, out float maximum);
-        float angle = openingShot ? 0f : Mathf.Lerp(minimum, maximum, aimSpread);
-        return Quaternion.AngleAxis(aimSide * angle, Vector3.up) * forward;
+        Vector3 forward = DirectionToTarget(ball.position, out _);
+        return Quaternion.AngleAxis(angle, Vector3.up) * forward;
     }
 
-    private Vector3 AimDirection()
+    private Vector3 AimDirection() => RecoverFromWall(IntendedDirection(), aimSide);
+
+    private Vector3 RecoverFromWall(Vector3 direction, float side)
     {
-        Vector3 direction = IntendedDirection();
         if (wallRecoveryDistance <= 0f)
             return direction;
 
@@ -283,7 +301,7 @@ public sealed class GolfShotController : MonoBehaviour
         for (int i = 0; i < 2; i++)
         {
             float turn = i == 0 ? 50f : -50f;
-            Vector3 candidate = Quaternion.AngleAxis(aimSide * turn, Vector3.up) * escape;
+            Vector3 candidate = Quaternion.AngleAxis(side * turn, Vector3.up) * escape;
             float candidateClearance = WallClearance(scene, center, radius, candidate);
             if (candidateClearance >= wallRecoveryDistance)
                 return candidate;
@@ -318,6 +336,88 @@ public sealed class GolfShotController : MonoBehaviour
                 clearance = Mathf.Min(clearance, hit.distance);
         }
         return clearance;
+    }
+
+    private static float RandomSide() => UnityEngine.Random.value < .5f ? -1f : 1f;
+
+    private void SetAim(float angle)
+    {
+        aimAngle = angle;
+        if (angle != 0f)
+            aimSide = Mathf.Sign(angle);
+    }
+
+    private bool WouldEndInHole(float angle)
+    {
+        float side = angle < 0f ? -1f : angle > 0f ? 1f : aimSide;
+        Vector3 direction = RecoverFromWall(DirectionFromAngle(angle), side);
+        return prediction.EndsInHole(direction, motion, playableLayers, Radius, holeCapture, nearMissMargin);
+    }
+
+    private bool TryAim(float angle)
+    {
+        if (WouldEndInHole(angle))
+            return false;
+        SetAim(angle);
+        return true;
+    }
+
+    // Runs once each time the ball comes to rest (and after a respawn). Objects moved afterwards
+    // change the trajectory guide but never this aim, so the player can still steer the ball in.
+    private void ChooseAim()
+    {
+        aimPending = false;
+        aimSide = RandomSide();
+        DirectionToTarget(ball.position, out float distance);
+        AngleLimits(distance, out float minimum, out float maximum);
+        float firstPick = openingShot ? 0f
+            : aimSide * Mathf.Lerp(minimum, maximum, UnityEngine.Random.value);
+        SetAim(firstPick);
+        if (!avoidHole)
+            return;
+
+        prediction ??= new GolfShotPrediction(ball, spring, fan);
+        Physics.SyncTransforms();
+
+        if (openingShot)
+        {
+            if (!WouldEndInHole(0f))
+                return;
+        }
+        else if (InHoleZone && !WouldEndInHole(0f))
+        {
+            // Even a straight shot can't reach the hole: aim anywhere inside the spread.
+            for (int i = 0; i < randomAttempts; i++)
+            {
+                if (TryAim(UnityEngine.Random.Range(-maximum, maximum)))
+                    return;
+            }
+        }
+        else
+        {
+            // A side and an angle between the limits, as usual, but never one that ends in the hole.
+            // The second try is the same angle on the other side; later tries are new random picks.
+            int attempts = maximum - minimum < .01f ? 2 : randomAttempts;
+            for (int i = 0; i < attempts; i++)
+            {
+                float angle = i == 0 ? firstPick : i == 1 ? -firstPick
+                    : RandomSide() * Mathf.Lerp(minimum, maximum, UnityEngine.Random.value);
+                if (TryAim(angle))
+                    return;
+            }
+        }
+
+        // Every aim inside the limits ends in the hole: turn further away until one misses.
+        float startAngle = openingShot ? 0f : maximum;
+        for (float angle = startAngle + escapeStep; angle <= escapeLimit; angle += escapeStep)
+        {
+            float side = RandomSide();
+            if (TryAim(side * angle) || TryAim(-side * angle))
+                return;
+        }
+
+        // Nothing misses: keep the first pick.
+        SetAim(firstPick);
     }
 
     private void FixedUpdate()
@@ -373,6 +473,8 @@ public sealed class GolfShotController : MonoBehaviour
             trajectoryGuide.HoldForPlacement();
             return;
         }
+        if (aimPending)
+            ChooseAim();
 
         float maxLength = trajectoryGuide.MaxLength;
         if (!guideDirty && maxLength == lastMaxLength && (ball.position - lastBallPosition).sqrMagnitude <= .000001f &&
@@ -428,8 +530,7 @@ public sealed class GolfShotController : MonoBehaviour
             return;
 
         gizmo.SetShotInputBlocked(false);
-        aimSide = UnityEngine.Random.value < .5f ? -1f : 1f;
-        aimSpread = UnityEngine.Random.value;
+        aimPending = true;
         guideDirty = true;
     }
 

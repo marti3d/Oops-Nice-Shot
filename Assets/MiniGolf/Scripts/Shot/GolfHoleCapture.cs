@@ -55,4 +55,25 @@ internal sealed class GolfHoleCapture
         ball.linearVelocity = centered;
         return true;
     }
+
+    // True if the ball, moving between two positions in one step, passes within the capture radius plus
+    // margin of the cup's mouth at a height where it could drop in.
+    internal bool PassesNear(Vector3 from, Vector3 to, float ballRadius, float margin)
+    {
+        if (!cup)
+            return false;
+
+        Vector3 mouth = cup.position + Vector3.up * mouthHeightOffset;
+        Vector3 start = from - mouth;
+        Vector3 move = to - from;
+        Vector3 horizontal = new(move.x, 0f, move.z);
+        float lengthSquared = horizontal.sqrMagnitude;
+        float t = lengthSquared > 0f
+            ? Mathf.Clamp01(-Vector3.Dot(new Vector3(start.x, 0f, start.z), horizontal) / lengthSquared)
+            : 0f;
+        Vector3 closest = start + move * t;
+        float reach = captureRadius + margin;
+        return closest.x * closest.x + closest.z * closest.z <= reach * reach
+            && closest.y <= ballRadius + heightTolerance && closest.y >= -ballRadius;
+    }
 }
