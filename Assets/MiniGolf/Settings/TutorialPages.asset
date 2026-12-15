@@ -61,8 +61,8 @@ MonoBehaviour:
       focus: {x: 0.5, y: 0.5}
   - layout: 3
     topText: Drag the <b>gizmo</b> to move the copy, or switch tools.
-    bottomText: The buttons next to the object switch between <b>Move</b>, <b>Rotate</b>
-      and <b>World / Local</b> axes.
+    bottomText: The buttons next to the object switch between <b>Move (Q)</b>, <b>Rotate
+      (W)</b> and <b>World / Local (E)</b> axes.
     pictures:
     - type: 1
       sprite: {fileID: 0}

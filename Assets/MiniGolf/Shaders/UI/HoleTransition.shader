@@ -20,7 +20,7 @@ Shader "MiniGolf/UI/HoleTransition"
 
     SubShader
     {
-        Tags { "Queue" = "Transparent" "IgnoreProjector" = "True" "RenderType" = "Transparent" "PreviewType" = "Plane" "CanUseSpriteAtlas" = "True" }
+        Tags { "Queue" = "Transparent" "IgnoreProjector" = "True" "RenderType" = "Transparent" "PreviewType" = "Plane" "CanUseSpriteAtlas" = "True" "RenderPipeline" = "UniversalPipeline" }
 
         Stencil
         {
@@ -32,7 +32,6 @@ Shader "MiniGolf/UI/HoleTransition"
         }
 
         Cull Off
-        Lighting Off
         ZWrite Off
         ZTest [unity_GUIZTestMode]
         Blend SrcAlpha OneMinusSrcAlpha
@@ -40,28 +39,37 @@ Shader "MiniGolf/UI/HoleTransition"
 
         Pass
         {
-            CGPROGRAM
+            HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #include "UnityCG.cginc"
+            #pragma multi_compile_local _ UNITY_UI_CLIP_RECT
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             struct appdata { float4 vertex : POSITION; float2 uv : TEXCOORD0; float4 color : COLOR; };
-            struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; float4 color : COLOR; };
+            struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; float4 color : COLOR; float4 localPos : TEXCOORD1; };
 
-            fixed4 _FillColor, _RimColor;
-            float4 _Center;
-            float _Radius, _RimWidth, _Aspect;
+            CBUFFER_START(UnityPerMaterial)
+                half4 _FillColor;
+                half4 _RimColor;
+                float4 _Center;
+                float _Radius;
+                float _RimWidth;
+                float _Aspect;
+            CBUFFER_END
+
+            float4 _ClipRect;
 
             v2f vert (appdata v)
             {
                 v2f o;
-                o.pos = UnityObjectToClipPos(v.vertex);
+                o.pos = TransformObjectToHClip(v.vertex.xyz);
                 o.uv = v.uv;
                 o.color = v.color;
+                o.localPos = v.vertex;
                 return o;
             }
 
-            fixed4 frag (v2f i) : SV_Target
+            half4 frag (v2f i) : SV_Target
             {
                 float2 d = (i.uv - _Center.xy) * float2(_Aspect, 1);
                 float dist = length(d);
@@ -70,13 +78,20 @@ Shader "MiniGolf/UI/HoleTransition"
                 float outside = smoothstep(_Radius + _RimWidth - aa, _Radius + _RimWidth + aa, dist);
                 float lip = smoothstep(_Radius - aa, _Radius + aa, dist);
                 float shade = 1 - 0.22 * (1 - saturate((dist - _Radius - _RimWidth) / (_RimWidth * 2.5)));
-                fixed4 fill = fixed4(_FillColor.rgb * lerp(1, shade, outside), _FillColor.a);
-                fixed4 col = lerp(_RimColor, fill, outside);
+                half4 fill = half4(_FillColor.rgb * lerp(1, shade, outside), _FillColor.a);
+                half4 col = lerp(_RimColor, fill, outside);
                 col.a *= lip;
                 col.a *= i.color.a;
+
+                #ifdef UNITY_UI_CLIP_RECT
+                float2 inside = step(_ClipRect.xy, i.localPos.xy) * step(i.localPos.xy, _ClipRect.zw);
+                col.a *= inside.x * inside.y;
+                #endif
+
                 return col;
             }
-            ENDCG
+            ENDHLSL
         }
     }
+    FallBack Off
 }

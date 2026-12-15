@@ -12,8 +12,8 @@ Shader "MiniGolf/PlacementIndicator"
   _OuterRadius("Outer Radius", Range(.1,.48)) = .39
   _Softness("Edge Softness", Range(.001,.03)) = .005
   _Pulse("Pulse Strength", Range(0,1)) = .2
-  [Toggle] _CenterDot("Center Dot", Float) = 1
-  [Toggle] _Ring("Outer Ring", Float) = 0
+  [ToggleUI] _CenterDot("Center Dot", Float) = 1
+  [ToggleUI] _Ring("Outer Ring", Float) = 0
   [HideInInspector] _PlacementTint("Placement Tint", Color) = (1,1,1,1)
   [Enum(UnityEngine.Rendering.CompareFunction)] _DepthTest("Depth Test", Float) = 4
  }

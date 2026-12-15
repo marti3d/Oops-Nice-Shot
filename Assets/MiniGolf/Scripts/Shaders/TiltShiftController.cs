@@ -61,29 +61,17 @@ public class TiltShiftController : MonoBehaviour
         if (tiltShiftMaterial == null)
             return;
 
-        tiltShiftMaterial.SetFloat(
-            FocusPosition,
-            focusPosition
-        );
+        SetIfChanged(FocusPosition, focusPosition);
+        SetIfChanged(FocusWidth, focusWidth);
+        SetIfChanged(BlurStrength, blurStrength);
+        SetIfChanged(Transition, transition);
+        SetIfChanged(Saturation, saturation);
+    }
 
-        tiltShiftMaterial.SetFloat(
-            FocusWidth,
-            focusWidth
-        );
-
-        tiltShiftMaterial.SetFloat(
-            BlurStrength,
-            blurStrength
-        );
-
-        tiltShiftMaterial.SetFloat(
-            Transition,
-            transition
-        );
-
-        tiltShiftMaterial.SetFloat(
-            Saturation,
-            saturation
-        );
+    // Writing an unchanged value still dirties the material asset, so skip it.
+    private void SetIfChanged(int id, float value)
+    {
+        if (tiltShiftMaterial.GetFloat(id) != value)
+            tiltShiftMaterial.SetFloat(id, value);
     }
 }

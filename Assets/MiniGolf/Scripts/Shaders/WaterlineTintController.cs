@@ -84,11 +84,19 @@ public sealed class WaterlineTintController : MonoBehaviour
         if (waterlineTintMaterial == null)
             return;
 
-        waterlineTintMaterial.SetColor(TintColorId, tintColor);
-        waterlineTintMaterial.SetFloat(StrengthId, strength);
-        waterlineTintMaterial.SetFloat(WaterHeightId, WaterlineHeight);
-        waterlineTintMaterial.SetFloat(FadeHeightId, fadeHeight);
-        waterlineTintMaterial.SetFloat(FalloffId, falloff);
-        waterlineTintMaterial.SetFloat(WallMinId, wallThreshold);
+        if (waterlineTintMaterial.GetColor(TintColorId) != tintColor)
+            waterlineTintMaterial.SetColor(TintColorId, tintColor);
+        SetIfChanged(StrengthId, strength);
+        SetIfChanged(WaterHeightId, WaterlineHeight);
+        SetIfChanged(FadeHeightId, fadeHeight);
+        SetIfChanged(FalloffId, falloff);
+        SetIfChanged(WallMinId, wallThreshold);
+    }
+
+    // Writing an unchanged value still dirties the material asset, so skip it.
+    private void SetIfChanged(int id, float value)
+    {
+        if (waterlineTintMaterial.GetFloat(id) != value)
+            waterlineTintMaterial.SetFloat(id, value);
     }
 }

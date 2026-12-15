@@ -79,6 +79,12 @@ public sealed class CameraController : MonoBehaviour
     [Tooltip("Raw scroll units that count as one notch (120 on Windows mice).")]
     [SerializeField] private float scrollUnitsPerNotch = 120f;
 
+    [MiniGolfFoldout("Refocus")]
+    [Tooltip("Seconds the camera takes to glide to a new focus (e.g. the ball after a respawn). 0 = instant.")]
+    [Min(0f)][SerializeField] private float refocusSmoothTime = 0.35f;
+    [Tooltip("Zoom the camera moves to when refocusing. 0 = closest zoom, 1 = farthest zoom.")]
+    [Range(0f, 1f)][SerializeField] private float refocusZoom = 0.5f;
+
     public bool InputEnabled { get; set; } = true;
 
     public ProjectionMode Projection
@@ -116,6 +122,36 @@ public sealed class CameraController : MonoBehaviour
     private Vector2 previousMouse;
     private bool panActive, orbitActive;
     private bool warnedBounds;
+    private bool refocusing;
+
+    /// <summary>
+    /// Glides the camera so the given world point sits at the center of the view, at the
+    /// Refocus Zoom level and the same orbit angle the level starts with.
+    /// </summary>
+    public void FocusOn(Vector3 worldPoint)
+    {
+        // Back to the starting heading and tilt. Yaw takes the shortest way round.
+        targetYaw += Mathf.DeltaAngle(targetYaw, initialYaw);
+        targetPitch = Mathf.Clamp(initialPitch, minPitch, maxPitch);
+
+        // Zoom is multiplicative (each scroll notch scales it), so blend on a log scale
+        // so the slider feels even across its range.
+        float closest = ClampHalfHeight(0f);
+        float farthest = ClampHalfHeight(float.MaxValue);
+        targetViewHalfHeight = closest * Mathf.Pow(farthest / closest, refocusZoom);
+
+        // Slide the point along the view direction onto the navigation plane, so a point
+        // above or below the plane still ends up in the middle of the screen.
+        Vector3 forward = Quaternion.Euler(targetPitch, targetYaw, 0f) * Vector3.forward;
+        Vector3 target = worldPoint;
+        if (forward.y < -1e-4f)
+            target += forward * ((groundY - worldPoint.y) / forward.y);
+        target.y = groundY;
+
+        panActive = false;
+        rawFocus = ClampToBounds(target);
+        refocusing = true;
+    }
 
     private void Awake()
     {
@@ -229,20 +265,29 @@ public sealed class CameraController : MonoBehaviour
         Vector3 desired = inside + RubberBand(offset);
         desired.y = groundY;
 
+        if (refocusing && (panActive || orbitActive ||
+                           ((focus - desired).sqrMagnitude < 0.0001f &&
+                            Mathf.Abs(viewHalfHeight - targetViewHalfHeight) < 0.001f &&
+                            Mathf.Abs(yaw - targetYaw) < 0.01f && Mathf.Abs(pitch - targetPitch) < 0.01f)))
+            refocusing = false;
+
         bool outside = (focus - inside).sqrMagnitude > 0.0001f;
         float focusSmooth = panActive ? panSmoothTime
+                          : refocusing ? refocusSmoothTime
                           : outside ? boundsReturnSmoothTime
                           : zoomSmoothTime;
         focus = focusSmooth <= 0f
             ? desired
             : Vector3.SmoothDamp(focus, desired, ref focusVelocity, focusSmooth, Mathf.Infinity, dt);
 
-        yaw = rotationSmoothTime <= 0f ? targetYaw
-            : Mathf.SmoothDamp(yaw, targetYaw, ref yawVelocity, rotationSmoothTime, Mathf.Infinity, dt);
-        pitch = rotationSmoothTime <= 0f ? targetPitch
-            : Mathf.SmoothDamp(pitch, targetPitch, ref pitchVelocity, rotationSmoothTime, Mathf.Infinity, dt);
-        viewHalfHeight = zoomSmoothTime <= 0f ? targetViewHalfHeight
-            : Mathf.SmoothDamp(viewHalfHeight, targetViewHalfHeight, ref zoomVelocity, zoomSmoothTime, Mathf.Infinity, dt);
+        float rotationSmooth = refocusing ? refocusSmoothTime : rotationSmoothTime;
+        yaw = rotationSmooth <= 0f ? targetYaw
+            : Mathf.SmoothDamp(yaw, targetYaw, ref yawVelocity, rotationSmooth, Mathf.Infinity, dt);
+        pitch = rotationSmooth <= 0f ? targetPitch
+            : Mathf.SmoothDamp(pitch, targetPitch, ref pitchVelocity, rotationSmooth, Mathf.Infinity, dt);
+        float zoomSmooth = refocusing ? refocusSmoothTime : zoomSmoothTime;
+        viewHalfHeight = zoomSmooth <= 0f ? targetViewHalfHeight
+            : Mathf.SmoothDamp(viewHalfHeight, targetViewHalfHeight, ref zoomVelocity, zoomSmooth, Mathf.Infinity, dt);
 
         ApplyCameraTransform();
     }

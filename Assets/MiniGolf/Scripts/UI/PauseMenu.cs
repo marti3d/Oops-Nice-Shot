@@ -36,6 +36,10 @@ public sealed class PauseMenu : MonoBehaviour
         if (optionsMenu && (optionsMenu.IsOpen || optionsMenu.ClosedByEscapeThisFrame))
             return;
 
+        // A scene is loading: don't open or resume the pause menu mid-transition.
+        if (ScreenTransition.IsBusy)
+            return;
+
         if (paused)
             ContinueGame();
         else

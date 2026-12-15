@@ -18,6 +18,8 @@ public sealed class GolfShotController : MonoBehaviour
     [SerializeField] private GolfHoleVictory victory;
     [SerializeField] private GolfSpring spring;
     [SerializeField] private GolfFan fan;
+    [Tooltip("Optional. Refocused on the ball when it respawns. Defaults to the Main Camera's controller.")]
+    [SerializeField] private CameraController cameraController;
     [SerializeField] private Color blockedColor = new(220f / 255f, 32f / 255f, 32f / 255f);
     [SerializeField] private LayerMask playableLayers;
 
@@ -162,7 +164,8 @@ public sealed class GolfShotController : MonoBehaviour
 
     public void RequestShot()
     {
-        if (!isActiveAndEnabled || Time.timeScale <= 0f || IsShooting || HasWon)
+        if (!isActiveAndEnabled || Time.timeScale <= 0f || IsShooting || HasWon ||
+            springState?.IsMoving == true)
             return;
         if (PlacementBusy)
         {
@@ -306,6 +309,11 @@ public sealed class GolfShotController : MonoBehaviour
                 || Physics.GetIgnoreCollision(sphere, surface))
                 continue;
 
+            // Placeable objects (ramp, spring, fan) have their own Rigidbody. Only static walls
+            // should turn the aim around; the ball keeps its normal aim when facing an object.
+            if (surface.attachedRigidbody)
+                continue;
+
             if (hit.normal.y < .5f && Vector3.Dot(direction, hit.normal) < -.45f)
                 clearance = Mathf.Min(clearance, hit.distance);
         }
@@ -393,7 +401,16 @@ public sealed class GolfShotController : MonoBehaviour
             openingShot = true;
             snapTracking = true;
             Prepare();
+            FocusCameraOnBall();
         }
+    }
+
+    private void FocusCameraOnBall()
+    {
+        if (!cameraController && Camera.main)
+            Camera.main.TryGetComponent(out cameraController);
+        if (cameraController)
+            cameraController.FocusOn(BallCenter);
     }
 
     private void SetShooting(bool value)

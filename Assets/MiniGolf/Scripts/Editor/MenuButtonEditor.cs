@@ -7,7 +7,7 @@ internal sealed class MenuButtonEditor : ButtonEditor
 {
     private static readonly string[] Fields =
     {
-        "face", "animate", "hoverLift", "hoverScale", "pressDepth", "hoverOutline", "hoverZoomTarget", "hoverZoom",
+        "face", "animate", "hoverScale", "pressDepth", "hoverOutline", "hoverZoomTarget", "hoverZoom",
         "hoverTargetLift", "hoverTargetTilt"
     };
 
@@ -18,7 +18,14 @@ internal sealed class MenuButtonEditor : ButtonEditor
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Menu Button", EditorStyles.boldLabel);
         foreach (string field in Fields)
-            EditorGUILayout.PropertyField(serializedObject.FindProperty(field));
+        {
+            SerializedProperty property = serializedObject.FindProperty(field);
+            if (property != null)
+                EditorGUILayout.PropertyField(property);
+            else
+                EditorGUILayout.HelpBox($"MenuButton has no serialized field '{field}'. " +
+                                        "Update the list in MenuButtonEditor.", MessageType.Warning);
+        }
         serializedObject.ApplyModifiedProperties();
     }
 }

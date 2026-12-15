@@ -8,7 +8,7 @@ Shader "MiniGolf/Outline"
         [HideInInspector] _StencilComp ("Stencil Comparison", Float) = 6
         [HideInInspector] _StencilPass ("Stencil Pass", Float) = 0
         _OutlineColor ("Outline Color", Color) = (1, 0.85, 0, 1)
-        [Toggle] _ScreenSpaceWidth ("Adaptive Screen Space Thickness", Float) = 1
+        [ToggleUI] _ScreenSpaceWidth ("Adaptive Screen Space Thickness", Float) = 1
         _OutlinePixels ("Outline Thickness (Pixels)", Range(0, 12)) = 3
         _OutlineWidth ("Outline Width (World Units)", Range(0, 0.2)) = 0.025
     }

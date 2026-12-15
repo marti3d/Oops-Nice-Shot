@@ -10,7 +10,10 @@ Shader "MiniGolf/Ghost"
     }
     SubShader
     {
-        Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" "Queue"="Transparent" }
+        // Drawn after other transparents (water is "Transparent"): the huge water plane's bounds centre
+        // is often closer to the camera than the ghost, so in the same queue it sorted after the ghost
+        // and painted over it (the ghost writes no depth), making it vanish wherever water was behind it.
+        Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" "Queue"="Transparent+50" }
         Pass
         {
             Name "GhostForward"

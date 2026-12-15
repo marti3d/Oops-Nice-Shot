@@ -16,7 +16,7 @@ EditorBuildSettings:
     guid: 4b8b8c4f7e72e274185a7f730fb232e1
   - enabled: 1
     path: Assets/MiniGolf/Scenes/Level1.unity
-    guid: f5609c79684e92a49a557c1928b30031
+    guid: a80f5df4519bdb74da6b96f1a97f1249
   - enabled: 1
     path: Assets/MiniGolf/Scenes/Level2.unity
     guid: e24c931d4aa283747bc048a40944ba06

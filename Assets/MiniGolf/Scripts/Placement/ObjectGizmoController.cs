@@ -41,6 +41,17 @@ public sealed partial class ObjectGizmoController : MonoBehaviour
     [SerializeField]
     private bool localSpace;
 
+    [MiniGolfFoldout("Keyboard Shortcuts")]
+    [Tooltip("Switches to Move mode while an object is selected.")]
+    [SerializeField]
+    private Key moveToolKey = Key.Q;
+    [Tooltip("Switches to Rotate mode while an object is selected.")]
+    [SerializeField]
+    private Key rotateToolKey = Key.W;
+    [Tooltip("Toggles Local / World axes while an object is selected.")]
+    [SerializeField]
+    private Key axisSpaceKey = Key.E;
+
     [MiniGolfFoldout("Gizmo Size")]
     [Tooltip("Choose world units, adaptive sizing, or a fixed screen size with optional object scaling.")]
     [SerializeField]
@@ -644,6 +655,24 @@ public sealed partial class ObjectGizmoController : MonoBehaviour
         hover = -1;
     }
 
+    // Same actions as the floating buttons, which read the tool state every frame and so update too.
+    private void HandleShortcuts()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null || !selected || !ghost)
+            return;
+
+        if (WasPressed(keyboard, moveToolKey))
+            UseMoveTool();
+        else if (WasPressed(keyboard, rotateToolKey))
+            UseRotateTool();
+        else if (WasPressed(keyboard, axisSpaceKey))
+            ToggleAxisSpace();
+    }
+
+    private static bool WasPressed(Keyboard keyboard, Key key) =>
+        key != Key.None && keyboard[key].wasPressedThisFrame;
+
     public void RequestPlacement()
     {
         if (isActiveAndEnabled && !paused && !IsShotInputBlocked && Time.timeScale > 0f && selected && ghost)
@@ -666,6 +695,7 @@ public sealed partial class ObjectGizmoController : MonoBehaviour
         UpdateTransfers();
         if (IsShotInputBlocked)
             return;
+        HandleShortcuts();
         var mouse = Mouse.current;
         if (mouse == null)
         {

@@ -16,7 +16,7 @@ internal static class LevelPreviewRenderer
     private const int OutlinePixels = 6;
     private static readonly Color OutlineColor = new(.16f, .18f, .18f, 1f);
 
-    [MenuItem("MiniGolf/Render Level Previews")]
+    [MenuItem("Tools/Render Level Previews")]
     private static void RenderAll()
     {
         if (Application.isPlaying || !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
