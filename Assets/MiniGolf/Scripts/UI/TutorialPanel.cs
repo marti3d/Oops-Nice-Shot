@@ -16,7 +16,7 @@ public sealed class TutorialPanel : MonoBehaviour
     }
 
     [MiniGolfFoldout("Content")]
-    [Tooltip("Pages to show, in order.")]
+    [Tooltip("Pages shown by Open() and on start. Optional when another script opens the panel with its own pages.")]
     [SerializeField] private TutorialSequence sequence;
     [Tooltip("Open the tutorial when the scene starts.")]
     [SerializeField] private bool showOnStart = true;
@@ -84,14 +84,16 @@ public sealed class TutorialPanel : MonoBehaviour
     private Slot largeSlot;
     private bool open;
     private int pageIndex;
+    private TutorialSequence shown;
 
     public bool IsOpen => open;
+    public event System.Action Closed;
 
     private void Awake()
     {
         if (!IsSetupValid())
         {
-            Debug.LogError("Tutorial Panel needs a sequence with pages, the panel, the card, both texts, the picture row, " +
+            Debug.LogError("Tutorial Panel needs the panel, the card, both texts, the picture row, " +
                            "three frames with a picture and a video (RawImage + VideoPlayer) each, the large frame " +
                            "with its picture and video, and the three navigation buttons.", this);
             if (panel)
@@ -109,7 +111,7 @@ public sealed class TutorialPanel : MonoBehaviour
 
     private void Start()
     {
-        if (showOnStart)
+        if (showOnStart && sequence)
             Open();
     }
 
@@ -124,10 +126,15 @@ public sealed class TutorialPanel : MonoBehaviour
             PreviousPage();
     }
 
-    public void Open()
+    public void Open() => Open(sequence);
+
+    // Shows the given pages instead of the default sequence (the tutorial stages open one per object).
+    public void Open(TutorialSequence pages)
     {
-        if (!isActiveAndEnabled || open)
+        if (!isActiveAndEnabled || open || !pages || pages.PageCount == 0)
             return;
+
+        shown = pages;
 
         open = true;
         if (cameraController)
@@ -154,11 +161,12 @@ public sealed class TutorialPanel : MonoBehaviour
             cameraController.SetPauseInputBlocked(false);
         if (panel)
             panel.SetActive(false);
+        Closed?.Invoke();
     }
 
     public void NextPage()
     {
-        if (open && pageIndex < sequence.PageCount - 1)
+        if (open && pageIndex < shown.PageCount - 1)
         {
             pageIndex++;
             ShowPage();
@@ -184,19 +192,19 @@ public sealed class TutorialPanel : MonoBehaviour
 
     private void ShowPage()
     {
-        TutorialPage page = sequence.GetPage(pageIndex);
+        TutorialPage page = shown.GetPage(pageIndex);
         if (page == null)
         {
-            Debug.LogError($"Tutorial page {pageIndex} is empty.", sequence);
+            Debug.LogError($"Tutorial page {pageIndex} is empty.", shown);
             Close();
             return;
         }
 
-        int last = sequence.PageCount - 1;
+        int last = shown.PageCount - 1;
         topText.text = page.TopText;
         bottomText.text = page.BottomText;
         if (pageCounter)
-            pageCounter.text = $"{pageIndex + 1} / {sequence.PageCount}";
+            pageCounter.text = $"{pageIndex + 1} / {shown.PageCount}";
 
         previousButton.gameObject.SetActive(pageIndex > 0);
         if (skipButton)
@@ -368,7 +376,7 @@ public sealed class TutorialPanel : MonoBehaviour
 
     private bool IsSetupValid()
     {
-        if (!sequence || sequence.PageCount == 0 || !panel || !card || !topText || !bottomText || !pictureRow ||
+        if (!panel || !card || !topText || !bottomText || !pictureRow ||
             !largeFrame || !IsMediaValid(largePicture, largeVideo) ||
             !previousButton || !nextButton || !continueButton)
             return false;

@@ -69,10 +69,13 @@ MonoBehaviour:
       minInterval: 0
   - name: Levels
     scenes:
-    - Tutorial
     - Level1
     - Level2
     - Level3
+    - Level4
+    - Tutorial_Ramp
+    - Tutorial_Spring
+    - Tutorial_Fan
     music:
       clips:
       - {fileID: 8300000, guid: f3b6d7c4e49474c4fb2ce8cc20b2d453, type: 3}

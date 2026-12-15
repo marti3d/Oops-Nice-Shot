@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 #if UNITY_EDITOR
 using UnityEditor;
@@ -15,6 +16,8 @@ public sealed class GolfShotController : MonoBehaviour
     [SerializeField] private ObjectGizmoController gizmo;
     [SerializeField] private GolfTrajectoryGuide trajectoryGuide;
     [SerializeField] private MenuButton shootButton;
+    [Tooltip("Key that does the same as pressing the Shoot button. None disables it.")]
+    [SerializeField] private Key shootKey = Key.Space;
     [SerializeField] private GolfHoleVictory victory;
     [SerializeField] private GolfSpring spring;
     [SerializeField] private GolfFan fan;
@@ -451,6 +454,19 @@ public sealed class GolfShotController : MonoBehaviour
         if (IsShooting && fan)
             fan.Apply(ball, fan.Airflow);
         contacts.Clear();
+    }
+
+    // The shoot key acts like a click on the Shoot button: ignored while a tutorial panel, menu or the
+    // victory screen is up (the button cannot be clicked then either).
+    private void Update()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null || shootKey == Key.None || !keyboard[shootKey].wasPressedThisFrame)
+            return;
+        if (gizmo.IsPaused || !shootButton || !shootButton.isActiveAndEnabled || !shootButton.interactable)
+            return;
+
+        RequestShot();
     }
 
     private void LateUpdate()

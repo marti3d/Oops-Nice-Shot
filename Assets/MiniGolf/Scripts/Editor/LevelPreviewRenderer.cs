@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 internal static class LevelPreviewRenderer
 {
-    private static readonly string[] Levels = { "Tutorial", "Level1", "Level2", "Level3" };
+    private static readonly string[] Levels = { "Level1", "Level2", "Level3", "Level4", "Tutorial_Ramp" };
     private const string ScenesFolder = "Assets/MiniGolf/Scenes/";
     private const string ModelFolder = "Assets/MiniGolf/Art/Meshes/Previews/";
     private const string OutputFolder = "Assets/MiniGolf/Art/UI/Previews/";

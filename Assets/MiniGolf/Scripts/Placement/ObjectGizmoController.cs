@@ -51,6 +51,9 @@ public sealed partial class ObjectGizmoController : MonoBehaviour
     [Tooltip("Toggles Local / World axes while an object is selected.")]
     [SerializeField]
     private Key axisSpaceKey = Key.E;
+    [Tooltip("Puts the selected object's preview back to its starting rotation while an object is selected.")]
+    [SerializeField]
+    private Key resetRotationKey = Key.R;
 
     [MiniGolfFoldout("Gizmo Size")]
     [Tooltip("Choose world units, adaptive sizing, or a fixed screen size with optional object scaling.")]
@@ -497,6 +500,9 @@ public sealed partial class ObjectGizmoController : MonoBehaviour
     public bool IsLocalSpace => localSpace;
 
     private bool paused;
+    public bool IsPaused => paused;
+    // True while a just-picked object's preview is still rising to its hover height.
+    public bool IsLifting => selected && ghost && remainingLift > 0f;
 
     public void SetShotInputBlocked(bool value)
     {
@@ -642,6 +648,17 @@ public sealed partial class ObjectGizmoController : MonoBehaviour
         hover = -1;
     }
 
+    // Puts the preview back to the rotation the object had when the level started, so it stands upright again.
+    public void ResetPreviewRotation()
+    {
+        if (!isActiveAndEnabled || paused || IsShotInputBlocked || Time.timeScale == 0f || drag >= 0 ||
+            !selected || !ghost)
+            return;
+
+        ghost.Root.rotation = spawnPoses.TryGetValue(selected, out var pose) ? pose.rotation : Quaternion.identity;
+        hover = -1;
+    }
+
     public void UseMoveTool() => SetRotationTool(false);
 
     public void UseRotateTool() => SetRotationTool(true);
@@ -668,6 +685,8 @@ public sealed partial class ObjectGizmoController : MonoBehaviour
             UseRotateTool();
         else if (WasPressed(keyboard, axisSpaceKey))
             ToggleAxisSpace();
+        else if (WasPressed(keyboard, resetRotationKey))
+            ResetPreviewRotation();
     }
 
     private static bool WasPressed(Keyboard keyboard, Key key) =>

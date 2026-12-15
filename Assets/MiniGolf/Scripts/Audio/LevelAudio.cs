@@ -116,6 +116,8 @@ public sealed class LevelAudio : MonoBehaviour
     [Tooltip("Seconds between the hole sound and the victory jingle. Keep it equal to VictoryMenu's Show Delay " +
              "so the panel appears with the jingle.")]
     [SerializeField, Min(0f)] private float victoryDelay = 1f;
+    [Tooltip("Off in the tutorial stages: they move on to the next stage instead of celebrating.")]
+    [SerializeField] private bool playVictoryJingle = true;
 
     [MiniGolfFoldout("Ambience")]
     [Tooltip("Continuous wind loop.")]
@@ -399,7 +401,8 @@ public sealed class LevelAudio : MonoBehaviour
     private void OnWon()
     {
         voices.Play(holeDrop);
-        victoryAt = Time.unscaledTime + victoryDelay;
+        if (playVictoryJingle)
+            victoryAt = Time.unscaledTime + victoryDelay;
     }
 
     private void UpdateBirds(float now, bool pause)

@@ -45,6 +45,10 @@ public sealed class GizmoFloatingButtons : MonoBehaviour, ISerializationCallback
     [MiniGolfFoldout("Button Icons")]
     [SerializeField] private Button axisButton, cancelButton;
     [SerializeField] private Texture2D moveIcon, rotateIcon, worldIcon, localIcon, placeIcon, cancelIcon;
+    [Tooltip("Optional button at the bottom of the tool column that puts the object back to its starting rotation. " +
+             "Its click is wired in code.")]
+    [SerializeField] private Button resetRotationButton;
+    [SerializeField] private Texture2D resetRotationIcon;
     [SerializeField] private Texture2D buttonDisc, buttonFace;
     [Tooltip("Diameter of the button and its shadow within the column.")]
     [Min(1f)][SerializeField] private float buttonSize = 44f;
@@ -69,6 +73,7 @@ public sealed class GizmoFloatingButtons : MonoBehaviour, ISerializationCallback
     private Vector2 toolPosition, actionPosition, toolStart, actionStart;
     private RawImage edgeArrow;
     private IconButton[] iconButtons;
+    private int toolCount = 3;
     private bool iconLayoutDirty;
 
     void ISerializationCallbackReceiver.OnBeforeSerialize() { }
@@ -98,14 +103,31 @@ public sealed class GizmoFloatingButtons : MonoBehaviour, ISerializationCallback
             !localIcon || !placeIcon || !cancelIcon)
             return;
 
-        iconButtons = new[]
+        var buttons = new System.Collections.Generic.List<IconButton>
         {
             new IconButton(moveButton, moveIcon, buttonDisc, buttonFace),
             new IconButton(rotateButton, rotateIcon, buttonDisc, buttonFace),
-            new IconButton(axisButton, worldIcon, buttonDisc, buttonFace),
-            new IconButton(placeButton, placeIcon, buttonDisc, buttonFace),
-            new IconButton(cancelButton, cancelIcon, buttonDisc, buttonFace)
+            new IconButton(axisButton, worldIcon, buttonDisc, buttonFace)
         };
+        if (resetRotationButton && resetRotationIcon)
+        {
+            if (resetRotationButton.transform.parent != toolRow)
+                resetRotationButton.transform.SetParent(toolRow, false);
+            resetRotationButton.onClick.AddListener(() =>
+            {
+                if (gizmoController)
+                    gizmoController.ResetPreviewRotation();
+            });
+            buttons.Add(new IconButton(resetRotationButton, resetRotationIcon, buttonDisc, buttonFace));
+        }
+        else if (resetRotationButton)
+        {
+            resetRotationButton.gameObject.SetActive(false);
+        }
+        toolCount = buttons.Count;
+        buttons.Add(new IconButton(placeButton, placeIcon, buttonDisc, buttonFace));
+        buttons.Add(new IconButton(cancelButton, cancelIcon, buttonDisc, buttonFace));
+        iconButtons = buttons.ToArray();
         iconLayoutDirty = true;
     }
 
@@ -268,8 +290,8 @@ public sealed class GizmoFloatingButtons : MonoBehaviour, ISerializationCallback
         SetVisible(true);
         if (iconButtons != null && iconLayoutDirty)
         {
-            LayoutIconColumn(toolRow, 0, 3);
-            LayoutIconColumn(secondaryRow, 3, 2);
+            LayoutIconColumn(toolRow, 0, toolCount);
+            LayoutIconColumn(secondaryRow, toolCount, 2);
             iconLayoutDirty = false;
         }
         if (opening)
@@ -280,12 +302,10 @@ public sealed class GizmoFloatingButtons : MonoBehaviour, ISerializationCallback
         if (iconButtons != null)
         {
             bool rotating = gizmoController.IsRotationTool;
-            iconButtons[0].SetInk(iconColor);
-            iconButtons[1].SetInk(iconColor);
-            iconButtons[2].SetInk(iconColor);
+            for (int i = 0; i < iconButtons.Length; i++)
+                iconButtons[i].SetInk(iconColor);
             iconButtons[2].Icon.texture = gizmoController.IsLocalSpace ? localIcon : worldIcon;
-            iconButtons[3].SetInk(canPlace ? iconColor : invalidPlaceColor);
-            iconButtons[4].SetInk(iconColor);
+            iconButtons[toolCount].SetInk(canPlace ? iconColor : invalidPlaceColor);
             for (int i = 0; i < iconButtons.Length; i++)
                 iconButtons[i].SetFaceColors(iconHoverFaceColor, activeToolColor, i == (rotating ? 1 : 0));
             return;

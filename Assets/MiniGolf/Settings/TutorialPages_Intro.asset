@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26444d53c18167b48865e5fca2f18d6b, type: 3}
+  m_Name: TutorialPages_Intro
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialSequence
+  pages:
+  - layout: 3
+    topText: Look around the island with the mouse.
+    bottomText: '<b>Right click + drag</b>: rotate     <b>Middle click + drag</b>:
+      move     <b>Wheel</b>: zoom'
+    pictures:
+    - type: 1
+      sprite: {fileID: 0}
+      video: {fileID: 32900000, guid: 8d1ac800be911874c84049393d326162, type: 3}
+      placeholderColor: {r: 0.55, g: 0.75, b: 0.95, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+    - type: 1
+      sprite: {fileID: 0}
+      video: {fileID: 32900000, guid: baffab842815027458fee11c752c9e75, type: 3}
+      placeholderColor: {r: 0.6, g: 0.85, b: 0.6, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+    - type: 1
+      sprite: {fileID: 0}
+      video: {fileID: 32900000, guid: 22126b94b050de745af715719ebf5de5, type: 3}
+      placeholderColor: {r: 0.97, g: 0.75, b: 0.5, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+  - layout: 2
+    topText: The line on the ground shows the path the ball will follow. When you
+      like it, press <b>Shoot!</b>
+    bottomText: If the ball falls into the water or leaves the course, it goes back
+      to the start. Get it into the hole to win!
+    pictures:
+    - type: 0
+      sprite: {fileID: 21300000, guid: 13eb4d295d9991a4d977a87be23a51b1, type: 3}
+      video: {fileID: 0}
+      placeholderColor: {r: 0.55, g: 0.75, b: 0.95, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+    - type: 0
+      sprite: {fileID: 21300000, guid: 53059ecec77a82a4e971cd03d7d5af61, type: 3}
+      video: {fileID: 0}
+      placeholderColor: {r: 0.6, g: 0.85, b: 0.6, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+    - type: 0
+      sprite: {fileID: 0}
+      video: {fileID: 0}
+      placeholderColor: {r: 0.97, g: 0.75, b: 0.5, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}

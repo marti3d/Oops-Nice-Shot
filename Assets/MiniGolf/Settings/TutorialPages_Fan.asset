@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26444d53c18167b48865e5fca2f18d6b, type: 3}
+  m_Name: TutorialPages_Fan
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialSequence
+  pages:
+  - layout: 2
+    topText: '<b>Fan</b>: its wind pushes the ball while it passes in front.'
+    bottomText: The wind blows straight out of the front of the fan.
+    pictures:
+    - type: 1
+      sprite: {fileID: 0}
+      video: {fileID: 32900000, guid: 7ca6aae0a930a4045b8ad0290f32c83e, type: 3}
+      placeholderColor: {r: 0.55, g: 0.75, b: 0.95, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+    - type: 1
+      sprite: {fileID: 0}
+      video: {fileID: 32900000, guid: 807a1cd8c5e76944bab48206287fdbc2, type: 3}
+      placeholderColor: {r: 0.6, g: 0.85, b: 0.6, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+    - type: 0
+      sprite: {fileID: 0}
+      video: {fileID: 0}
+      placeholderColor: {r: 0.97, g: 0.75, b: 0.5, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}

@@ -12,16 +12,25 @@ EditorBuildSettings:
     path: Assets/MiniGolf/Scenes/LevelSelector.unity
     guid: f7caec579d45df744be2d183e7276766
   - enabled: 1
-    path: Assets/MiniGolf/Scenes/Tutorial.unity
-    guid: 4b8b8c4f7e72e274185a7f730fb232e1
+    path: Assets/MiniGolf/Scenes/Tutorial_Ramp.unity
+    guid: 40bf2100e80a9bb46b4a157b1fd69447
+  - enabled: 1
+    path: Assets/MiniGolf/Scenes/Tutorial_Spring.unity
+    guid: 02c70136c97609943b276b82b94a78b4
+  - enabled: 1
+    path: Assets/MiniGolf/Scenes/Tutorial_Fan.unity
+    guid: 32bab2414d4d0f149be3cb91b54b0230
   - enabled: 1
     path: Assets/MiniGolf/Scenes/Level1.unity
-    guid: a80f5df4519bdb74da6b96f1a97f1249
+    guid: 4b8b8c4f7e72e274185a7f730fb232e1
   - enabled: 1
     path: Assets/MiniGolf/Scenes/Level2.unity
-    guid: e24c931d4aa283747bc048a40944ba06
+    guid: a80f5df4519bdb74da6b96f1a97f1249
   - enabled: 1
     path: Assets/MiniGolf/Scenes/Level3.unity
+    guid: e24c931d4aa283747bc048a40944ba06
+  - enabled: 1
+    path: Assets/MiniGolf/Scenes/Level4.unity
     guid: 4075a6428bc67f84eb98b13ec3170793
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

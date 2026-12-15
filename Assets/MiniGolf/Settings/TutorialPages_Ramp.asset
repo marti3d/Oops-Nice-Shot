@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26444d53c18167b48865e5fca2f18d6b, type: 3}
+  m_Name: TutorialPages_Ramp
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialSequence
+  pages:
+  - layout: 1
+    topText: Left-click a ramp, spring or fan to pick them up.
+    bottomText: 'A see-through copy appears above it: that is where the object will
+      go.'
+    pictures:
+    - type: 1
+      sprite: {fileID: 0}
+      video: {fileID: 32900000, guid: ef56eaf4041b2b448b28b0e57ee44a2f, type: 3}
+      placeholderColor: {r: 0.55, g: 0.75, b: 0.95, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+    - type: 1
+      sprite: {fileID: 0}
+      video: {fileID: 0}
+      placeholderColor: {r: 0.6, g: 0.85, b: 0.6, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+    - type: 0
+      sprite: {fileID: 0}
+      video: {fileID: 0}
+      placeholderColor: {r: 0.97, g: 0.75, b: 0.5, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+  - layout: 3
+    topText: Drag the <b>gizmo</b> to move the copy, or switch tools.
+    bottomText: The buttons next to the object switch between <b>Move (Q)</b>, <b>Rotate
+      (W)</b> and <b>World / Local (E)</b> axes.
+    pictures:
+    - type: 1
+      sprite: {fileID: 0}
+      video: {fileID: 32900000, guid: 14184af8472722946942d89ecf588cb4, type: 3}
+      placeholderColor: {r: 0.55, g: 0.75, b: 0.95, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+    - type: 1
+      sprite: {fileID: 0}
+      video: {fileID: 32900000, guid: 4eec9717f0b775d469b172bc3fdd3221, type: 3}
+      placeholderColor: {r: 0.6, g: 0.85, b: 0.6, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+    - type: 1
+      sprite: {fileID: 0}
+      video: {fileID: 32900000, guid: 47aa3b978107de349932591f070e7f4f, type: 3}
+      placeholderColor: {r: 0.97, g: 0.75, b: 0.5, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+  - layout: 3
+    topText: When the copy is yellow, press <sprite name="Place" tint=1> to drop
+      the object there.
+    bottomText: 'Red means it overlaps something, black means there is no ground
+      below.
+
+      <sprite name="Cancel" tint=1> puts the object back.'
+    pictures:
+    - type: 1
+      sprite: {fileID: 0}
+      video: {fileID: 32900000, guid: fb7c5de656f8a1e4ea2393a139fb65a6, type: 3}
+      placeholderColor: {r: 0.55, g: 0.75, b: 0.95, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+    - type: 0
+      sprite: {fileID: 21300000, guid: 33321d9e0260d774a93c7d2670fcc3ad, type: 3}
+      video: {fileID: 0}
+      placeholderColor: {r: 0.6, g: 0.85, b: 0.6, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+    - type: 0
+      sprite: {fileID: 21300000, guid: 8b07191f03e609e4ab7003852c97b470, type: 3}
+      video: {fileID: 0}
+      placeholderColor: {r: 0.97, g: 0.75, b: 0.5, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+  - layout: 2
+    topText: '<b>Ramp</b>: the ball rolls up it to reach higher places.'
+    bottomText: Turn it so it points where you want the ball to go.
+    pictures:
+    - type: 1
+      sprite: {fileID: 0}
+      video: {fileID: 32900000, guid: f476f1e401ac5934da06b6e0641b33d5, type: 3}
+      placeholderColor: {r: 0.55, g: 0.75, b: 0.95, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+    - type: 1
+      sprite: {fileID: 0}
+      video: {fileID: 32900000, guid: 2f58b703de6c31945adfdcd24376bfee, type: 3}
+      placeholderColor: {r: 0.6, g: 0.85, b: 0.6, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
+    - type: 0
+      sprite: {fileID: 0}
+      video: {fileID: 0}
+      placeholderColor: {r: 0.97, g: 0.75, b: 0.5, a: 1}
+      zoom: 1
+      focus: {x: 0.5, y: 0.5}
