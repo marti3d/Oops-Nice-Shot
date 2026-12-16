@@ -37,7 +37,7 @@ MonoBehaviour:
       zoom: 1
       focus: {x: 0.5, y: 0.5}
   - layout: 1
-    topText: Left-click a ramp, spring or fan to pick them up.
+    topText: Left-click an object to pick it up.
     bottomText: 'A see-through copy appears above it: that is where the object will
       go.'
     pictures:
@@ -62,7 +62,7 @@ MonoBehaviour:
   - layout: 3
     topText: Drag the <b>gizmo</b> to move the copy, or switch tools.
     bottomText: The buttons next to the object switch between <b>Move (Q)</b>, <b>Rotate
-      (W)</b> and <b>World / Local (E)</b> axes.
+      (W)</b>, <b>World / Local (E)</b> axes, and <b>Reset Rotation (R)</b>.
     pictures:
     - type: 1
       sprite: {fileID: 0}
@@ -112,15 +112,15 @@ MonoBehaviour:
     topText: '<b>Ramp</b>: the ball rolls up it to reach higher places.'
     bottomText: Turn it so it points where you want the ball to go.
     pictures:
-    - type: 1
-      sprite: {fileID: 0}
-      video: {fileID: 32900000, guid: f476f1e401ac5934da06b6e0641b33d5, type: 3}
+    - type: 0
+      sprite: {fileID: 21300000, guid: 0fc05128331d2d04092fa58d45382654, type: 3}
+      video: {fileID: 0}
       placeholderColor: {r: 0.55, g: 0.75, b: 0.95, a: 1}
       zoom: 1
       focus: {x: 0.5, y: 0.5}
-    - type: 1
-      sprite: {fileID: 0}
-      video: {fileID: 32900000, guid: 2f58b703de6c31945adfdcd24376bfee, type: 3}
+    - type: 0
+      sprite: {fileID: 21300000, guid: 06f9b9a16af1cf44592dec9920a47888, type: 3}
+      video: {fileID: 0}
       placeholderColor: {r: 0.6, g: 0.85, b: 0.6, a: 1}
       zoom: 1
       focus: {x: 0.5, y: 0.5}
@@ -134,15 +134,15 @@ MonoBehaviour:
     topText: '<b>Spring</b>: when the ball hits its plate, it bounces back with force.'
     bottomText: Aim the plate toward where the ball should go next.
     pictures:
-    - type: 1
-      sprite: {fileID: 0}
-      video: {fileID: 32900000, guid: d51d2e03e9e393c44b924da87dc9ac5f, type: 3}
+    - type: 0
+      sprite: {fileID: 21300000, guid: 2427026f5b6670945b967c671c1b7f10, type: 3}
+      video: {fileID: 0}
       placeholderColor: {r: 0.55, g: 0.75, b: 0.95, a: 1}
       zoom: 1
       focus: {x: 0.5, y: 0.5}
-    - type: 1
-      sprite: {fileID: 0}
-      video: {fileID: 32900000, guid: 85ed3c3fce66a1447838d58ae16eeb15, type: 3}
+    - type: 0
+      sprite: {fileID: 21300000, guid: bbb2ebb0d6646b344b53050c42f7ac10, type: 3}
+      video: {fileID: 0}
       placeholderColor: {r: 0.6, g: 0.85, b: 0.6, a: 1}
       zoom: 1
       focus: {x: 0.5, y: 0.5}
@@ -156,15 +156,15 @@ MonoBehaviour:
     topText: '<b>Fan</b>: its wind pushes the ball while it passes in front.'
     bottomText: The wind blows straight out of the front of the fan.
     pictures:
-    - type: 1
-      sprite: {fileID: 0}
-      video: {fileID: 32900000, guid: 7ca6aae0a930a4045b8ad0290f32c83e, type: 3}
+    - type: 0
+      sprite: {fileID: 21300000, guid: e300062ca38102a46bb3ffba5f6b098c, type: 3}
+      video: {fileID: 0}
       placeholderColor: {r: 0.55, g: 0.75, b: 0.95, a: 1}
       zoom: 1
       focus: {x: 0.5, y: 0.5}
-    - type: 1
-      sprite: {fileID: 0}
-      video: {fileID: 32900000, guid: 807a1cd8c5e76944bab48206287fdbc2, type: 3}
+    - type: 0
+      sprite: {fileID: 21300000, guid: d6b1455c0b4a34c438490568122e5055, type: 3}
+      video: {fileID: 0}
       placeholderColor: {r: 0.6, g: 0.85, b: 0.6, a: 1}
       zoom: 1
       focus: {x: 0.5, y: 0.5}

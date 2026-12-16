@@ -13,6 +13,7 @@ public sealed class TutorialPanel : MonoBehaviour
         public RawImage VideoImage;
         public VideoPlayer Player;
         public RenderTexture Texture;
+        public float RetryAt;
     }
 
     [MiniGolfFoldout("Content")]
@@ -117,7 +118,12 @@ public sealed class TutorialPanel : MonoBehaviour
 
     private void Update()
     {
-        if (!open || !arrowKeys || Keyboard.current == null)
+        if (!open)
+            return;
+
+        ResumeStalledVideos();
+
+        if (!arrowKeys || Keyboard.current == null)
             return;
 
         if (Keyboard.current.rightArrowKey.wasPressedThisFrame)
@@ -283,6 +289,7 @@ public sealed class TutorialPanel : MonoBehaviour
         slot.Player.targetTexture = slot.Texture;
         slot.Player.clip = clip;
         slot.Player.Play();
+        slot.RetryAt = Time.unscaledTime + StallRetryDelay;
     }
 
     private static void CoverFit(RectTransform rect, Vector2 maskSize, Vector2 contentSize, TutorialPicture media)
@@ -331,6 +338,24 @@ public sealed class TutorialPanel : MonoBehaviour
         videoImage.raycastTarget = false;
         videoImage.gameObject.SetActive(false);
         return slot;
+    }
+
+    private const float StallRetryDelay = .5f;
+
+    // A Play() can be dropped (e.g. the player gets paused while the app is in the background),
+    // leaving the clip prepared on its first frame and the video hidden. Start it again, but not every
+    // frame: a Play() while the player is still starting restarts it, so it would never get going.
+    private void ResumeStalledVideos()
+    {
+        foreach (Slot slot in AllSlots())
+        {
+            if (slot == null || !slot.Player.clip || !slot.VideoImage.gameObject.activeInHierarchy ||
+                Time.unscaledTime < slot.RetryAt)
+                continue;
+            if (slot.Player.isPrepared && !slot.Player.isPlaying)
+                slot.Player.Play();
+            slot.RetryAt = Time.unscaledTime + StallRetryDelay;
+        }
     }
 
     private void StopVideos()

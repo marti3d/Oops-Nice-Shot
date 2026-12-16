@@ -646,7 +646,11 @@ public sealed partial class ObjectGizmoController : MonoBehaviour
 
         localSpace = !localSpace;
         hover = -1;
+        AxisSpaceToggled?.Invoke();
     }
+
+    // Raised after the axes switch between World and Local, by the E key or the floating button, so the button can flash.
+    public event System.Action AxisSpaceToggled;
 
     // Puts the preview back to the rotation the object had when the level started, so it stands upright again.
     public void ResetPreviewRotation()
@@ -657,7 +661,11 @@ public sealed partial class ObjectGizmoController : MonoBehaviour
 
         ghost.Root.rotation = spawnPoses.TryGetValue(selected, out var pose) ? pose.rotation : Quaternion.identity;
         hover = -1;
+        RotationReset?.Invoke();
     }
+
+    // Raised after the preview's rotation is reset, by the R key or the floating button, so the button can flash.
+    public event System.Action RotationReset;
 
     public void UseMoveTool() => SetRotationTool(false);
 

@@ -22,15 +22,15 @@ EditorBuildSettings:
     guid: 32bab2414d4d0f149be3cb91b54b0230
   - enabled: 1
     path: Assets/MiniGolf/Scenes/Level1.unity
-    guid: 4b8b8c4f7e72e274185a7f730fb232e1
-  - enabled: 1
-    path: Assets/MiniGolf/Scenes/Level2.unity
     guid: a80f5df4519bdb74da6b96f1a97f1249
   - enabled: 1
-    path: Assets/MiniGolf/Scenes/Level3.unity
+    path: Assets/MiniGolf/Scenes/Level2.unity
     guid: e24c931d4aa283747bc048a40944ba06
   - enabled: 1
-    path: Assets/MiniGolf/Scenes/Level4.unity
+    path: Assets/MiniGolf/Scenes/Level3.unity
     guid: 4075a6428bc67f84eb98b13ec3170793
+  - enabled: 1
+    path: Assets/MiniGolf/Scenes/Level4.unity
+    guid: 5463d3349b857c54386f64aa6ef57bcb
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

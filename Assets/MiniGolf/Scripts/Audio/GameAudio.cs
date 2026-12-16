@@ -35,6 +35,11 @@ public sealed class GameAudio : MonoBehaviour
     [Tooltip("Played when any Button is clicked, including buttons restyled or created by code.")]
     [SerializeField] private AudioCue buttonClick = new(.8f, pitchVariation: .05f, minInterval: .03f);
 
+    [MiniGolfFoldout("Title")]
+    [Tooltip("Played when the ball hits the title at the start of the main menu. Uses the same clips as " +
+             "Level Audio's Wall Hit, so it sounds like the ball hitting a wall.")]
+    [SerializeField] private AudioCue titleBallHit = new(.8f, pitchVariation: .08f);
+
     private static GameAudio instance;
 
     private readonly HashSet<Button> registeredButtons = new();
@@ -50,6 +55,12 @@ public sealed class GameAudio : MonoBehaviour
     {
         if (instance)
             instance.clickVoices.Play(instance.buttonClick);
+    }
+
+    public static void PlayTitleBallHit()
+    {
+        if (instance)
+            instance.clickVoices.Play(instance.titleBallHit);
     }
 
     public static void RegisterButton(Button button)

@@ -108,3 +108,19 @@ MonoBehaviour:
     layerEdgeFade: 0.2
     playWholeClip: 0
     minInterval: 0.03
+  titleBallHit:
+    clips:
+    - {fileID: 8300000, guid: d3d36364ab4de04479ddda5f4d7ada29, type: 3}
+    volume: 0.75
+    volumeVariation: 0.1
+    pitch: 1
+    pitchVariation: 0.15
+    loop: 0
+    randomStart: 0
+    fadeInTime: 0.1
+    fadeOutTime: 0.25
+    minDuration: 0
+    layerRestartAt: 0
+    layerEdgeFade: 0.2
+    playWholeClip: 0
+    minInterval: 0.07

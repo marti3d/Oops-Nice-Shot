@@ -74,6 +74,9 @@ public sealed class GizmoFloatingButtons : MonoBehaviour, ISerializationCallback
     private RawImage edgeArrow;
     private IconButton[] iconButtons;
     private int toolCount = 3;
+    private int resetButtonIndex = -1;
+    private float resetFlashUntil;
+    private float axisFlashUntil;
     private bool iconLayoutDirty;
 
     void ISerializationCallbackReceiver.OnBeforeSerialize() { }
@@ -118,6 +121,7 @@ public sealed class GizmoFloatingButtons : MonoBehaviour, ISerializationCallback
                 if (gizmoController)
                     gizmoController.ResetPreviewRotation();
             });
+            resetButtonIndex = buttons.Count;
             buttons.Add(new IconButton(resetRotationButton, resetRotationIcon, buttonDisc, buttonFace));
         }
         else if (resetRotationButton)
@@ -270,9 +274,32 @@ public sealed class GizmoFloatingButtons : MonoBehaviour, ISerializationCallback
     private Button styledPlaceButton;
     private ColorBlock defaultPlaceColors;
 
-    private void OnEnable() => HideImmediately();
+    [Tooltip("Seconds the Reset Rotation and World/Local buttons stay lit after they are used (key or click).")]
+    [Min(0f)][SerializeField] private float resetFlashDuration = .2f;
 
-    private void OnDisable() => HideImmediately();
+    private void OnEnable()
+    {
+        HideImmediately();
+        if (gizmoController)
+        {
+            gizmoController.RotationReset += FlashResetButton;
+            gizmoController.AxisSpaceToggled += FlashAxisButton;
+        }
+    }
+
+    private void OnDisable()
+    {
+        HideImmediately();
+        if (gizmoController)
+        {
+            gizmoController.RotationReset -= FlashResetButton;
+            gizmoController.AxisSpaceToggled -= FlashAxisButton;
+        }
+    }
+
+    private void FlashResetButton() => resetFlashUntil = Time.unscaledTime + resetFlashDuration;
+
+    private void FlashAxisButton() => axisFlashUntil = Time.unscaledTime + resetFlashDuration;
 
     private void LateUpdate()
     {
@@ -306,8 +333,11 @@ public sealed class GizmoFloatingButtons : MonoBehaviour, ISerializationCallback
                 iconButtons[i].SetInk(iconColor);
             iconButtons[2].Icon.texture = gizmoController.IsLocalSpace ? localIcon : worldIcon;
             iconButtons[toolCount].SetInk(canPlace ? iconColor : invalidPlaceColor);
+            bool resetLit = Time.unscaledTime < resetFlashUntil;
+            bool axisLit = Time.unscaledTime < axisFlashUntil;
             for (int i = 0; i < iconButtons.Length; i++)
-                iconButtons[i].SetFaceColors(iconHoverFaceColor, activeToolColor, i == (rotating ? 1 : 0));
+                iconButtons[i].SetFaceColors(iconHoverFaceColor, activeToolColor,
+                    i == (rotating ? 1 : 0) || (resetLit && i == resetButtonIndex) || (axisLit && i == 2));
             return;
         }
 

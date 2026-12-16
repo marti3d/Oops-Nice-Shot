@@ -17,15 +17,15 @@ MonoBehaviour:
     topText: '<b>Fan</b>: its wind pushes the ball while it passes in front.'
     bottomText: The wind blows straight out of the front of the fan.
     pictures:
-    - type: 1
-      sprite: {fileID: 0}
-      video: {fileID: 32900000, guid: 7ca6aae0a930a4045b8ad0290f32c83e, type: 3}
+    - type: 0
+      sprite: {fileID: 21300000, guid: e300062ca38102a46bb3ffba5f6b098c, type: 3}
+      video: {fileID: 0}
       placeholderColor: {r: 0.55, g: 0.75, b: 0.95, a: 1}
       zoom: 1
       focus: {x: 0.5, y: 0.5}
-    - type: 1
-      sprite: {fileID: 0}
-      video: {fileID: 32900000, guid: 807a1cd8c5e76944bab48206287fdbc2, type: 3}
+    - type: 0
+      sprite: {fileID: 21300000, guid: d6b1455c0b4a34c438490568122e5055, type: 3}
+      video: {fileID: 0}
       placeholderColor: {r: 0.6, g: 0.85, b: 0.6, a: 1}
       zoom: 1
       focus: {x: 0.5, y: 0.5}

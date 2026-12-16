@@ -14,18 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TutorialSequence
   pages:
   - layout: 2
-    topText: '<b>Spring</b>: when the ball hits its plate, it bounces back with force.'
+    topText: '<b>Spring</b>: when the ball hits its orange plate, it bounces back
+      with force.'
     bottomText: Aim the plate toward where the ball should go next.
     pictures:
-    - type: 1
-      sprite: {fileID: 0}
-      video: {fileID: 32900000, guid: d51d2e03e9e393c44b924da87dc9ac5f, type: 3}
+    - type: 0
+      sprite: {fileID: 21300000, guid: 2427026f5b6670945b967c671c1b7f10, type: 3}
+      video: {fileID: 0}
       placeholderColor: {r: 0.55, g: 0.75, b: 0.95, a: 1}
       zoom: 1
       focus: {x: 0.5, y: 0.5}
-    - type: 1
-      sprite: {fileID: 0}
-      video: {fileID: 32900000, guid: 85ed3c3fce66a1447838d58ae16eeb15, type: 3}
+    - type: 0
+      sprite: {fileID: 21300000, guid: bbb2ebb0d6646b344b53050c42f7ac10, type: 3}
+      video: {fileID: 0}
       placeholderColor: {r: 0.6, g: 0.85, b: 0.6, a: 1}
       zoom: 1
       focus: {x: 0.5, y: 0.5}

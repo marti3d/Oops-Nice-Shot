@@ -188,6 +188,7 @@ public sealed class MenuTitle : MonoBehaviour
             Spin(ball.anchoredPosition.x - previous.x);
             if (t >= 1f)
             {
+                GameAudio.PlayTitleBallHit();
                 Knock();
                 ballVelocity = new Vector2(-330f, 560f);
             }
